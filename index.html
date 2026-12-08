@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio Studio</title>
+    <link rel="stylesheet" href="/src/style.css">
+    <script type="module" src="/src/main.js"></script>
+  </head>
+  <body>
+    <div class="workspace">
+      <aside class="controls" aria-label="Preview controls">
+        <div class="controls-header flex items-center justify-between gap-2">
+          <h2 id="controls-title" class="font-semibold">Controls</h2>
+          <button type="button" id="toggle-controls" class="toggle" aria-expanded="true" aria-controls="controls-body" aria-label="Collapse controls" title="Collapse controls">
+          </button>
+        </div>
+        <div id="controls-body" class="space-y-5">
+          <div>
+            <p id="font-picker-label" class="field-label">Google Font</p>
+            <div class="font-picker-row">
+              <details id="font-picker" class="font-picker">
+                <summary aria-labelledby="font-picker-label current-font">
+                    <span id="current-font">System Sans</span>
+                    <span class="font-picker-caret" aria-hidden="true"></span>
+                  </summary>
+                <div class="font-menu">
+                  <label for="font-search">Search fonts</label>
+                  <input id="font-search" type="search" autocomplete="off" placeholder="Search by name">
+                  <button id="show-favorites" class="favorites-filter" type="button" aria-pressed="false">Favorites <span id="favorite-count">0</span></button>
+                  <div id="font-options" class="font-options" aria-label="Font choices"></div>
+                  <div class="font-pagination">
+                    <button id="previous-fonts" type="button">Previous</button>
+                    <span id="font-page" aria-live="polite"></span>
+                    <button id="next-fonts" type="button">Next</button>
+                  </div>
+                </div>
+              </details>
+              <button id="previous-favorite" class="toggle" type="button" aria-label="Previous favorite font" title="Previous favorite font" disabled></button>
+              <button id="next-favorite" class="toggle" type="button" aria-label="Next favorite font" title="Next favorite font" disabled></button>
+            </div>
+            <p id="font-status" role="status" class="field-note mt-2">Loading fonts…</p>
+          </div>
+          <div>
+            <div class="flex justify-between gap-2">
+              <label for="font-size">Font size</label>
+              <span aria-hidden="true" id="font-size-value">64 px</span>
+            </div>
+            <input id="font-size" type="range" min="16" max="160" value="64">
+          </div>
+          <div>
+            <div class="flex justify-between gap-2">
+              <label for="font-weight">Font weight</label>
+              <span aria-hidden="true" id="font-weight-value">400</span>
+            </div>
+            <input id="font-weight" type="range" min="100" max="900" step="100" value="400">
+          </div>
+          <div>
+            <div class="flex justify-between gap-2">
+              <label for="letter-spacing">Letter spacing</label>
+              <span aria-hidden="true" id="letter-spacing-value">0 px</span>
+            </div>
+            <input id="letter-spacing" type="range" min="-5" max="20" step="0.25" value="0">
+          </div>
+          <div>
+            <div class="flex justify-between gap-2">
+              <label for="line-height">Line height</label>
+              <span aria-hidden="true" id="line-height-value">1.20×</span>
+            </div>
+            <input id="line-height" type="range" min="0.8" max="2.5" step="0.05" value="1.2">
+          </div>
+          <div>
+            <label for="preview-input">Preview text</label>
+            <textarea id="preview-input" rows="3">Designing for the way we work.</textarea>
+          </div>
+        </div>
+      </aside>
+
+      <main class="preview" aria-label="Portfolio preview">
+        <canvas id="preview-text" role="img" aria-label="Designing for the way we work.">Designing for the way we work.</canvas>
+      </main>
+    </div>
+  </body>
+</html>
